@@ -55,16 +55,17 @@
     "h": 200,
     "w": 300
   },
-  "video_frame280": {
-    "psnr_blurred": 30.9307,
-    "psnr_restored": 34.9773,
-    "ssim_blurred": 0.872274,
-    "ssim_restored": 0.857246,
-    "kalman_L": 20.3578,
-    "kalman_theta": 71.4177,
+  "video_shown_frame": {
+    "frame": 0,
+    "psnr_blurred": 23.7534,
+    "psnr_restored": 34.3074,
+    "ssim_blurred": 0.710386,
+    "ssim_restored": 0.888923,
+    "kalman_L": 20.127,
+    "kalman_theta": 69.9951,
     "guard_deblurred": true,
-    "psnr_sky_blurred": 54.7192,
-    "psnr_sky_restored": 38.9269
+    "psnr_sky_blurred": 26.526,
+    "psnr_sky_restored": 35.4347
   },
   "video_summary": {
     "typical": {

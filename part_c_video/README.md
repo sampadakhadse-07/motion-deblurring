@@ -256,8 +256,9 @@ results/summary.csv, failure_ranges.csv, best_case_candidates.csv
 tuning/                          lambda_tuning.csv (54 cases x 10 settings), lambda_selection.csv
 figures/fig1 ... fig6            figures of the full run (estimates, PSNR per frame, sample frame, tables,
                                  spectral diagnosis); figures/s15_* ... s19_* are shown in the presentation
-sample_frames/                   5 frames: sharp frames 0 and 280, blurred frame 280, restored frames 0 and 280
-                                 (best case); used by quick_check.py and make_figures.py
+sample_frames/                   3 frames: sharp, blurred and restored frame 0 (best case), the only video
+                                 frame shown in the presentation, the report and the README (within the
+                                 first 4 s); used by quick_check.py and make_figures.py
 videos/sharp_gray.mp4            the grayscale ground truth (960x540, 560 frames)
 videos/blurred_<run>.mp4, restored_<run>.mp4   blurred and restored videos (new method)
 videos/side_by_side_<run>.mp4    Sharp | Blurred | Plain Wiener (true PSF) | Boundary-aware + sparse (est. PSF),

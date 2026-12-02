@@ -1,9 +1,9 @@
-"""Part B figures of the presentation (Boat cases; the six-image summary).
+"""Part B figures of the presentation (House, L = 15 px, θ = 70°, low noise; the six-image summary).
 
     python part_b_restoration/make_figures.py      (a few seconds)
 
 Writes the pictures shown on slides 9-14 of the presentation to part_b_restoration/figures/ and the values
-computed for them to part_b_restoration/results/figure_values.json. Needs results/summary_<image>.csv and the kept Boat case folders (run_part_b.py).
+computed for them to part_b_restoration/results/figure_values.json. Needs results/summary_<image>.csv and the kept House case folder (run_part_b.py).
 """
 import os
 import sys

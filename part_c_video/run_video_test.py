@@ -60,7 +60,7 @@ TEXTURE = 15             # neighbourhood size of the local variance used to plac
 FLAT_STD = 2.0 / 255     # a sharp pixel is "flat" if its 15x15 standard deviation is below 2 grey levels
 SKY_ROWS = 200           # the sky region: top 200 rows of the frame
 BATCH = 48               # frames processed per batch (bounds memory use)
-SAMPLE_FRAME = 280       # frame shown in Figure 4 (middle of the video)
+SAMPLE_FRAME = 0         # frame shown in Figure 4 (within the first 4 s)
 DIAG_FRAME = 0           # frame of the spectral diagnosis (Figure 6)
 
 TYPICAL = (15, 30)

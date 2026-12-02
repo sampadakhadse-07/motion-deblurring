@@ -45,11 +45,14 @@ VALUES, ANCHORS = {}, {}
 
 # cases used on the slides
 PART_A = dict(image="lena", L=20, theta=30)
-PART_B = dict(image="boat", L=15, theta=70, noise="low")          # chosen after comparing candidates
-PART_B_BEST = dict(image="boat", L=20, theta=70, noise="none")    # slide 14
+PART_B = dict(image="house", L=15, theta=70, noise="low")         # slides 9-12
+PART_B_EXAMPLE = dict(PART_B)                                     # slide 14: example result (same case)
 VIDEO_TEST = dict(case="best", L=20, theta=70, noise="none", name="best_L20_theta070_noise-none")
-ZOOM_B = (100, 70, 64, 64)            # row, col, height, width of the zoom region on Boat (slide 12)
-ZOOM_BEST = (92, 120, 72, 72)         # zoom region on Boat (slide 14)
+VIDEO_FRAME = 0                       # the one video frame shown everywhere (within the first 4 s)
+# Zoom regions (row, col, height, width) on House: the window with the largest mean gradient energy of the
+# sharp image (window, gutter and downpipe); the same spot on every image of a slide.
+ZOOM_B = (85, 148, 64, 64)            # slide 12
+ZOOM_EXAMPLE = (80, 139, 72, 72)      # slide 14
 
 
 # ---------------------------------------------------------------- helpers
@@ -285,7 +288,7 @@ def part_a_sweep():
         angle_failures=d[~d.angle_within_1deg][["case"]].to_dict("records"))
 
 
-# ---------------------------------------------------------------- Part B (Boat)
+# ---------------------------------------------------------------- Part B (House)
 def part_b():
     im, L, a, noise = PART_B["image"], PART_B["L"], PART_B["theta"], PART_B["noise"]
     f = load_image(IMAGES, im)
@@ -301,11 +304,11 @@ def part_b():
     assert abs(psnr(f, inv1) - row["psnr_inverse_filter"]) < 1e-9
     g0 = blur.degrade(f, L, a, "none", blur.case_seed(im, L, a, "none"))
     inv0 = restoration.inverse_filter(g0, H)
-    save_img("s09_boat_blurred_noisy.png", g)
-    save_img("s09_boat_inverse_no_noise.png", inv0)
-    save_img("s09_boat_inverse_noisy.png", inv1)
+    save_img(f"s09_{im}_blurred_noisy.png", g)
+    save_img(f"s09_{im}_inverse_no_noise.png", inv0)
+    save_img(f"s09_{im}_inverse_noisy.png", inv1)
     E = np.log1p(np.abs(np.fft.fftshift(np.fft.fft2(inv1 - f))))
-    save_img("s09_boat_error_spectrum.png", E, lim=(np.percentile(E, 1), np.percentile(E, 99.8)))
+    save_img(f"s09_{im}_error_spectrum.png", E, lim=(np.percentile(E, 1), np.percentile(E, 99.8)))
     n = g.shape[0]
     c = n // 2
     t = np.deg2rad(a)
@@ -332,7 +335,7 @@ def part_b():
     VALUES["partB_wiener_K"] = []
     for lab, K in ks:
         r = restoration.wiener(g, H, K)
-        save_img(f"s10_boat_wiener_K_{lab}.png", r)
+        save_img(f"s10_{im}_wiener_K_{lab}.png", r)
         VALUES["partB_wiener_K"].append(dict(label=lab, K=float(K), psnr=psnr(f, r), ssim=ssim(f, r)))
     assert abs(VALUES["partB_wiener_K"][2]["psnr"] - row["psnr_wiener_true_psf"]) < 1e-9
 
@@ -352,7 +355,7 @@ def part_b():
     ax.set_yticks([])
     cb = fig.colorbar(im_, ax=ax, fraction=0.046, pad=0.03)
     cb.set_label("log₁₀ K(u,v)")
-    fig.savefig(out("s11_boat_kuv_map.png"), dpi=300)
+    fig.savefig(out(f"s11_{im}_kuv_map.png"), dpi=300)
     plt.close(fig)
     # the fitted power law, recomputed exactly as in restoration.k_uv
     P = np.abs(np.fft.fft2(g)) ** 2
@@ -372,22 +375,22 @@ def part_b():
     zr, zc, zh, zw = ZOOM_B
     for nm in names:
         x = read_png(os.path.join(folder, nm + ".png"))
-        save_img(f"s12_boat_{nm}.png", x)
-        save_img(f"s12_boat_{nm}_zoom.png", x[zr:zr + zh, zc:zc + zw], scale=8)
+        save_img(f"s12_{im}_{nm}.png", x)
+        save_img(f"s12_{im}_{nm}_zoom.png", x[zr:zr + zh, zc:zc + zw], scale=8)
     ANCHORS["s12_zoom"] = dict(x=zc / 256, y=zr / 256, w=zw / 256, h=zh / 256)
     VALUES["partB_case"] = {k: row[k] for k in row}
 
-    # slide 14: best case, blurred vs K(u,v) + guard
-    b = PART_B_BEST
+    # slide 14: example result, blurred vs K(u,v) + guard
+    b = PART_B_EXAMPLE
     folder = case_dir(2, b["image"], b["L"], b["theta"], b["noise"])
     rowb = json.load(open(os.path.join(folder, "metrics.json")))
-    zr, zc, zh, zw = ZOOM_BEST
+    zr, zc, zh, zw = ZOOM_EXAMPLE
     for nm in ("blurred", "kuv_guard"):
         x = read_png(os.path.join(folder, nm + ".png"))
-        save_img(f"s14_boat_best_{nm}.png", x)
-        save_img(f"s14_boat_best_{nm}_zoom.png", x[zr:zr + zh, zc:zc + zw], scale=6)
+        save_img(f"s14_{b['image']}_example_{nm}.png", x)
+        save_img(f"s14_{b['image']}_example_{nm}_zoom.png", x[zr:zr + zh, zc:zc + zw], scale=6)
     ANCHORS["s14_zoom"] = dict(x=zc / 256, y=zr / 256, w=zw / 256, h=zh / 256)
-    VALUES["partB_best_case"] = rowb
+    VALUES["partB_example_case"] = rowb
 
 
 def part_b_summary():
@@ -518,20 +521,27 @@ def video():
                                                                  np.percentile(weights[det] ** 0.5, 99)), scale=2)
     VALUES["video_stage_detail"] = dict(row=int(zr), col=int(zc), h=200, w=300)
 
-    # slide 19: frame 280 (saved frames of the run)
-    fr = 280
+    # slide 19: the shown frame (saved frames of the run)
+    fr = VIDEO_FRAME
     rw = df.loc[df.frame == fr].iloc[0]
     trip = {}
     for key, p in (("sharp", os.path.join(frames, f"sharp_frame_{fr:04d}.png")),
                    ("blurred", os.path.join(frames, f"blurred_best_frame_{fr:04d}.png")),
                    ("restored", os.path.join(frames, f"restored_best_frame_{fr:04d}.png"))):
         trip[key] = np.asarray(Image.open(p))
-        save_u8(f"s19_video_{key}_f280.png", trip[key])
+        save_u8(f"s19_video_{key}_f{fr:03d}.png", trip[key])
+    f_fr, g_fr = V.blurred_frame(fr, trip["sharp"], t)
+    assert np.array_equal(trip["blurred"], np.round(g_fr * 255).astype(np.uint8)), "saved blurred frame differs"
+    assert abs(psnr(f_fr, trip["restored"] / 255.0) - rw.psnr_boundary_sparse) < 0.05
     zr, zc = int(rw.window_row) + 28, int(rw.window_col) + 28
     for key in trip:
-        save_u8(f"s19_video_{key}_f280_zoom.png", trip[key][zr:zr + 150, zc:zc + 200], scale=3)
+        save_u8(f"s19_video_{key}_f{fr:03d}_zoom.png", trip[key][zr:zr + 150, zc:zc + 200], scale=3)
     ANCHORS["s19_zoom"] = dict(x=zc / 960, y=zr / 540, w=200 / 960, h=150 / 540)
-    VALUES["video_frame280"] = dict(psnr_blurred=float(rw.psnr_blurred), psnr_restored=float(rw.psnr_boundary_sparse),
+
+    # Figure 4b of the video test for the same frame (all restorations; recomputed for this one frame)
+    V.SAMPLE_FRAME, V.FIG = fr, FIG
+    V.fig_sample(trip["sharp"], t, rw.to_dict(), lam, "4b", "fig4b_sample_frame_best.png")
+    VALUES["video_shown_frame"] = dict(frame=fr, psnr_blurred=float(rw.psnr_blurred), psnr_restored=float(rw.psnr_boundary_sparse),
                                     ssim_blurred=float(rw.ssim_blurred), ssim_restored=float(rw.ssim_boundary_sparse),
                                     kalman_L=float(rw.kalman_L), kalman_theta=float(rw.kalman_theta),
                                     guard_deblurred=bool(rw.guard_deblurred),

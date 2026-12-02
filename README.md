@@ -2,6 +2,8 @@
 
 **Sampada Sandeep Khadse** · Roll No. 2026702014 · CS7.404 Digital Image Processing · IIIT Hyderabad
 
+**Report:** [`report/main.pdf`](report/main.pdf) · **Videos:** [method explanation (Lena)](https://youtu.be/yhOR7IIsxvU) · [video restoration explanation](https://youtu.be/jYRzhvq0ic8)
+
 ## Summary
 
 In this project I estimate uniform linear motion blur, its angle θ and its length L, from a single blurred
@@ -44,12 +46,12 @@ images). The inverse filter collapses as soon as there is noise; K(u,v) + guard 
 
 ![Mean PSNR versus noise level for every restoration method, six images](part_b_restoration/results/figure_pages/fig129_all_images_psnr_vs_noise.png)
 
-Best case, Boat with L = 20 px, θ = 70°, no noise: blurred input (left, 20.61 dB, SSIM 0.480) and K(u,v) + guard
-with the estimated PSF (right, 31.87 dB, SSIM 0.909).
+Example result, House with L = 15 px, θ = 70°, noise σ = 1 grey level: blurred input (left, 23.19 dB, SSIM 0.669)
+and K(u,v) + guard with the estimated PSF (right, 30.19 dB, SSIM 0.801).
 
 <p>
-  <img src="part_b_restoration/figures/s14_boat_best_blurred.png" width="45%" alt="Blurred Boat image, L = 20 px, theta = 70 degrees">
-  <img src="part_b_restoration/figures/s14_boat_best_kuv_guard.png" width="45%" alt="Boat image restored by K(u,v) + guard">
+  <img src="part_b_restoration/figures/s14_house_example_blurred.png" width="45%" alt="Blurred noisy House image, L = 15 px, theta = 70 degrees">
+  <img src="part_b_restoration/figures/s14_house_example_kuv_guard.png" width="45%" alt="House image restored by K(u,v) + guard">
 </p>
 
 | Mean PSNR (dB), 240 cases per level | σ = 0 | σ = 1 | σ = 5 | σ = 15 |
@@ -65,11 +67,11 @@ automatic-vs-hand-tuned K comparison are in the same file.
 
 ### Part C: extension to video
 
-Frame 280 of the best case (L = 20 px, θ = 70°): sharp frame, blurred frame and every restoration, with an
+Frame 0 of the best case (L = 20 px, θ = 70°): sharp frame, blurred frame and every restoration, with an
 enlarged detail and a sky detail. The plain Wiener filter rings even with the true PSF; the boundary-aware
 deconvolution with the estimated PSF does not.
 
-![Frame 280: sharp, blurred and five restorations, with a texture detail and a sky detail](part_c_video/figures/fig4b_sample_frame_best.png)
+![Frame 0: sharp, blurred and five restorations, with a texture detail and a sky detail](part_c_video/figures/fig4b_sample_frame_best.png)
 
 Per-frame estimates over all 560 frames: the Kalman filter rejects the two long bursts of wrong measurements
 (dark red) and keeps θ and L close to the truth.
@@ -163,7 +165,7 @@ settings) is covered by the first three rows of the second table.
 | 4b. Figures: pairs of blurred and restored images | Done | [`part_b_restoration/cases/`](part_b_restoration/cases/), [`part_b_restoration/results/figure_pages/`](part_b_restoration/results/figure_pages/), [`part_b_restoration/results/report1_figures/`](part_b_restoration/results/report1_figures/), [`part_b_restoration/figures/`](part_b_restoration/figures/) |
 | 5. Failure-case analysis | Done | [`part_a_blur_estimation/results/failure_cases.md`](part_a_blur_estimation/results/failure_cases.md), slide 8 and slides 12–13 of the presentation |
 | 6a. Presentation | Done | [`presentation/`](presentation/) |
-| 6b. Final report | To be added | `report/` (written report, PDF) |
+| 6b. Final report | Done | [`report/main.pdf`](report/main.pdf) (LaTeX source in [`report/`](report/)) |
 
 **Table 1 (checklist) and Table 2 (test settings)**
 
@@ -247,6 +249,8 @@ web_application/         app.py, pipeline.py, models/deblurgan_v2/ (code, LICENS
 baseline_report1/        Report 1 results used for the old-vs-new comparison
 data/                    images/ (6 test images), tuning/ (6 Kodak images), video/ (source video), README.md
 presentation/            DIP_Final_Presentation.pptx and .pdf
+report/                  main.pdf (final report), main.tex, refs.bib, figures/, make_figures.py,
+                         report_overleaf.zip (everything needed to compile on Overleaf)
 ```
 
 ## Large files not stored in the repository

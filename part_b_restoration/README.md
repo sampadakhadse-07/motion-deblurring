@@ -9,8 +9,8 @@ python part_b_restoration/make_figures.py         # pictures of slides 9-14
 - `results/summary_<image>.csv`: one row per case: estimate, PSNR and SSIM of the blurred input, the inverse
   filter, the Wiener filter with the true PSF and the oracle K, the Wiener filter with the estimated PSF and
   automatic K, and K(u,v) + guard; the chosen K values and the guard inputs.
-- `cases/<image>/<case>/`: all 960 case folders (see `cases/README.md`); the Boat cases L15_theta070
-  (noise-low, noise-none) and L20_theta070_noise-none are shown in the presentation.
+- `cases/<image>/<case>/`: all 960 case folders (see `cases/README.md`); the House cases L15_theta070
+  (noise-low, and noise-none for the noise-free inverse filter) are shown in the presentation.
 - `results/TABLES.md`: readable tables (PSNR and SSIM by noise and image, cost of the estimate, harm rate,
   automatic vs hand-tuned K, guard decisions); rewritten by `make_tables.py` from the stored CSV files.
 - `results/figure_pages/`: the saved restoration figure pages (`fig107`–`fig126`: restored images of every

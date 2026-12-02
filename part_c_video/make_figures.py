@@ -1,6 +1,6 @@
-"""Part C figures of the presentation (frames 0 and 280 of the best case).
+"""Part C figures of the presentation (frame 0 of the best case, the only frame shown).
 
-    python part_c_video/make_figures.py      (about 1 min: frame 0 is restored again)
+    python part_c_video/make_figures.py      (about 2 min: frame 0 is restored again)
 
 Writes the pictures shown on slides 15-19 of the presentation to part_c_video/figures/ and the values
 computed for them to part_c_video/results/figure_values.json. Needs results/, tuning/ and sample_frames/ (run_video_test.py).
