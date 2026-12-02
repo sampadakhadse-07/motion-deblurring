@@ -1,0 +1,199 @@
+{
+  "partB_error_peaks_px": [
+    16.25460636515913,
+    34.504606365159134,
+    51.504606365159134
+  ],
+  "partB_inverse": {
+    "psnr_no_noise": 237.8960743204554,
+    "psnr_noisy": 5.544626534203072,
+    "psnr_blurred": 21.69247711004337,
+    "ssim_noisy": 0.004800859373646674,
+    "min_abs_H": 5.430621116409018e-07,
+    "sigma_grey": 1.0
+  },
+  "partB_wiener_K": [
+    {
+      "label": "small",
+      "K": 1e-05,
+      "psnr": 12.698374020992809,
+      "ssim": 0.17232617458419033
+    },
+    {
+      "label": "auto",
+      "K": 0.0008568556452004345,
+      "psnr": 25.9156924627949,
+      "ssim": 0.6583542927478016
+    },
+    {
+      "label": "oracle",
+      "K": 0.002511886431509582,
+      "psnr": 27.47925314769164,
+      "ssim": 0.7522092563835264
+    },
+    {
+      "label": "large",
+      "K": 0.1,
+      "psnr": 21.54724717557997,
+      "ssim": 0.6489342014796128
+    }
+  ],
+  "partB_kuv": {
+    "sigma_hat_grey": 1.0805355367907084,
+    "beta": 2.41235483660556,
+    "radon_conf": 7.209430038795216,
+    "peak_margin": 3.771812801549758,
+    "out_of_range_pct": 0.0,
+    "guard_deblurred": true,
+    "est_L": 15.184442756534255,
+    "est_theta": 70.0,
+    "K_min": 1.997969146364449e-07,
+    "K_max": 0.05584991575762066
+  },
+  "partB_case": {
+    "case": "L15_theta070_noise-low",
+    "image": "boat",
+    "noise": "low",
+    "noise_sigma_grey": 1.0,
+    "seed": 266746953,
+    "true_L": 15,
+    "true_theta": 70,
+    "est_L": 15.184442756534255,
+    "est_theta": 70.0,
+    "error_L": 0.18444275653425457,
+    "error_theta": 0.0,
+    "angle_within_1deg": true,
+    "length_within_1px": true,
+    "psnr_blurred": 21.69247711004337,
+    "ssim_blurred": 0.5369454786029088,
+    "psnr_inverse_filter": 5.544626534203072,
+    "ssim_inverse_filter": 0.004800859373646674,
+    "psnr_wiener_true_psf": 27.47925314769164,
+    "ssim_wiener_true_psf": 0.7522092563835264,
+    "psnr_wiener_est_psf_autoK": 25.59065435142268,
+    "ssim_wiener_est_psf_autoK": 0.6445385477575041,
+    "psnr_kuv_guard": 28.203863855473955,
+    "ssim_kuv_guard": 0.8085316548052582,
+    "best_K_true_psf": 0.002511886431509582,
+    "auto_K": 0.0008568556452004345,
+    "radon_confidence": 7.209430038795216,
+    "peak_margin": 3.771812801549758,
+    "guard_deblurred": true
+  },
+  "partB_best_case": {
+    "case": "L20_theta070_noise-none",
+    "image": "boat",
+    "noise": "none",
+    "noise_sigma_grey": 0.0,
+    "seed": 1887238797,
+    "true_L": 20,
+    "true_theta": 70,
+    "est_L": 19.86338687933332,
+    "est_theta": 70.0,
+    "error_L": -0.13661312066668074,
+    "error_theta": 0.0,
+    "angle_within_1deg": true,
+    "length_within_1px": true,
+    "psnr_blurred": 20.606000609729133,
+    "ssim_blurred": 0.480240405694039,
+    "psnr_inverse_filter": 227.52514558994181,
+    "ssim_inverse_filter": 0.9999999999999911,
+    "psnr_wiener_true_psf": 45.04866080376387,
+    "ssim_wiener_true_psf": 0.9929795330540174,
+    "psnr_wiener_est_psf_autoK": 33.864281717922225,
+    "ssim_wiener_est_psf_autoK": 0.9307434923827669,
+    "psnr_kuv_guard": 31.865990511317996,
+    "ssim_kuv_guard": 0.9089245385594666,
+    "best_K_true_psf": 1e-06,
+    "auto_K": 9.696920043705312e-05,
+    "radon_confidence": 10.80202562124232,
+    "peak_margin": 4.412367467486365,
+    "guard_deblurred": true
+  },
+  "partB_all_images": {
+    "cases": 960,
+    "images": [
+      "lena",
+      "cameraman",
+      "boat",
+      "house",
+      "peppers",
+      "barbara"
+    ],
+    "noise_order": [
+      "none",
+      "low",
+      "medium",
+      "high"
+    ],
+    "sigma_grey": [
+      0,
+      1,
+      5,
+      15
+    ],
+    "mean_psnr": {
+      "blurred": [
+        22.63605060370895,
+        22.61981747198427,
+        22.266631809490185,
+        20.280272399743684
+      ],
+      "inverse_filter": [
+        247.29452034022975,
+        6.248501607124451,
+        5.51754847521133,
+        5.403960103618653
+      ],
+      "wiener_true_psf": [
+        49.109198711061,
+        27.772457371726098,
+        23.805221229680036,
+        20.743222353087827
+      ],
+      "wiener_est_psf_autoK": [
+        29.892827788767523,
+        22.38967410542417,
+        20.737055422273322,
+        19.2871480238793
+      ],
+      "kuv_guard": [
+        30.641318977621264,
+        27.261994040658116,
+        24.56626720057334,
+        22.487419996364263
+      ]
+    },
+    "harm_rate_pct": {
+      "inverse_filter": {
+        "all": 75.0,
+        "none": 0.0,
+        "low": 100.0,
+        "medium": 100.0,
+        "high": 100.0
+      },
+      "wiener_true_psf": {
+        "all": 10.625,
+        "none": 0.0,
+        "low": 0.0,
+        "medium": 13.333333333333334,
+        "high": 29.166666666666668
+      },
+      "wiener_est_psf_autoK": {
+        "all": 37.083333333333336,
+        "none": 19.166666666666668,
+        "low": 21.666666666666668,
+        "medium": 38.333333333333336,
+        "high": 69.16666666666667
+      },
+      "kuv_guard": {
+        "all": 9.166666666666666,
+        "none": 15.833333333333332,
+        "low": 8.75,
+        "medium": 3.75,
+        "high": 8.333333333333332
+      }
+    },
+    "guard_deblurred_pct": 73.85416666666667
+  }
+}

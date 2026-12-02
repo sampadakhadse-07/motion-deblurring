@@ -1,0 +1,13 @@
+{
+  "case": "L065_theta120",
+  "image": "cameraman",
+  "noise": "none",
+  "true_L": 65,
+  "true_theta": 120,
+  "est_L": 64.90479948408955,
+  "est_theta": 120.0,
+  "error_L": -0.09520051591044876,
+  "error_theta": 0.0,
+  "angle_within_1deg": true,
+  "length_within_1px": true
+}

@@ -1,0 +1,28 @@
+{
+  "sample": "cameraman_blurred.png",
+  "psnr_ssim": [
+    {
+      "psnr": 22.33,
+      "ssim": 0.586
+    },
+    {
+      "psnr": 21.51,
+      "ssim": 0.36
+    },
+    {
+      "psnr": 24.66,
+      "ssim": 0.621
+    },
+    {
+      "psnr": 23.35,
+      "ssim": 0.551
+    }
+  ],
+  "times": [
+    "54 ms",
+    "90 ms",
+    "481 ms"
+  ],
+  "est_theta": 112.5,
+  "est_L": 10.0
+}

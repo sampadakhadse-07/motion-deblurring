@@ -1,0 +1,13 @@
+{
+  "case": "L010_theta040",
+  "image": "lena",
+  "noise": "none",
+  "true_L": 10,
+  "true_theta": 40,
+  "est_L": 9.743609798246238,
+  "est_theta": 41.0,
+  "error_L": -0.2563902017537618,
+  "error_theta": 1.0,
+  "angle_within_1deg": true,
+  "length_within_1px": true
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "name": "parrots",
+    "title": "Parrots: motion L = 15 px, θ = 30°, noise σ = 1",
+    "blurred": "parrots_blurred.png",
+    "sharp": "parrots_sharp.png",
+    "blur": "motion",
+    "length": 15,
+    "theta": 30,
+    "noise_sigma": 1.0,
+    "seed": 11
+  },
+  {
+    "name": "buildings",
+    "title": "Buildings: motion L = 20 px, θ = 70°, no noise",
+    "blurred": "buildings_blurred.png",
+    "sharp": "buildings_sharp.png",
+    "blur": "motion",
+    "length": 20,
+    "theta": 70,
+    "noise_sigma": 0.0,
+    "seed": 12
+  },
+  {
+    "name": "barbara",
+    "title": "Barbara: motion L = 12 px, θ = 135°, noise σ = 1",
+    "blurred": "barbara_blurred.png",
+    "sharp": "barbara_sharp.png",
+    "blur": "motion",
+    "length": 12,
+    "theta": 135,
+    "noise_sigma": 1.0,
+    "seed": 13
+  },
+  {
+    "name": "cameraman",
+    "title": "Cameraman: motion L = 10 px, θ = 110°, noise σ = 5",
+    "blurred": "cameraman_blurred.png",
+    "sharp": "cameraman_sharp.png",
+    "blur": "motion",
+    "length": 10,
+    "theta": 110,
+    "noise_sigma": 5.0,
+    "seed": 14
+  },
+  {
+    "name": "river",
+    "title": "River: motion L = 25 px, θ = 160°, noise σ = 1",
+    "blurred": "river_blurred.png",
+    "sharp": "river_sharp.png",
+    "blur": "motion",
+    "length": 25,
+    "theta": 160,
+    "noise_sigma": 1.0,
+    "seed": 15
+  },
+  {
+    "name": "boat_defocus",
+    "title": "Boat: defocus blur, radius 4 px (not motion blur)",
+    "blurred": "boat_defocus_blurred.png",
+    "sharp": "boat_sharp.png",
+    "blur": "defocus",
+    "length": null,
+    "theta": null,
+    "noise_sigma": 1.0,
+    "seed": 16
+  }
+]

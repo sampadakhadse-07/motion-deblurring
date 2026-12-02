@@ -1,0 +1,13 @@
+{
+  "case": "L020_theta080",
+  "image": "peppers",
+  "noise": "none",
+  "true_L": 20,
+  "true_theta": 80,
+  "est_L": 19.85107630035561,
+  "est_theta": 80.0,
+  "error_L": -0.14892369964438856,
+  "error_theta": 0.0,
+  "angle_within_1deg": true,
+  "length_within_1px": true
+}

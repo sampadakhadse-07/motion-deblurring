@@ -1,0 +1,13 @@
+{
+  "case": "L010_theta010",
+  "image": "boat",
+  "noise": "none",
+  "true_L": 10,
+  "true_theta": 10,
+  "est_L": 19.75509664185228,
+  "est_theta": 9.0,
+  "error_L": 9.75509664185228,
+  "error_theta": -1.0,
+  "angle_within_1deg": true,
+  "length_within_1px": false
+}

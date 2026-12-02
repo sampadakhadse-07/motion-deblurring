@@ -1,0 +1,13 @@
+{
+  "case": "L010_theta170",
+  "image": "barbara",
+  "noise": "none",
+  "true_L": 10,
+  "true_theta": 170,
+  "est_L": 10.102468079770732,
+  "est_theta": 170.5,
+  "error_L": 0.10246807977073225,
+  "error_theta": 0.5,
+  "angle_within_1deg": true,
+  "length_within_1px": true
+}

@@ -1,0 +1,13 @@
+method,noise,mean |angle err|,angle within 1° (%),mean |length err|,length within 1px (%)
+cepstrum,none,2.0833,90.8333,3.2477,82.0833
+cepstrum,low,5.1875,81.6667,2.8765,82.0833
+cepstrum,medium,7.3937,66.6667,4.2972,60.8333
+cepstrum,high,5.4500,48.3333,7.2550,24.1667
+spectrum,none,34.5667,12.5000,17.1317,22.5000
+spectrum,low,34.4729,12.5000,18.4675,22.5000
+spectrum,medium,34.2042,12.5000,23.5483,14.1667
+spectrum,high,34.8312,10.8333,23.0867,15.4167
+spectrum_nothr,none,5.3021,53.7500,8.8639,65.4167
+spectrum_nothr,low,5.6292,52.9167,11.2751,60.4167
+spectrum_nothr,medium,6.2062,50.0000,13.5051,50.4167
+spectrum_nothr,high,8.2896,41.6667,15.0496,29.1667

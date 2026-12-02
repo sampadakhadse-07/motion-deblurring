@@ -1,0 +1,47 @@
+{
+  "partA_case": {
+    "true_L": 20,
+    "true_theta": 30,
+    "est_L": 20.083164567887046,
+    "est_theta": 30.0,
+    "csv_est_L": 20.083164567887046,
+    "csv_est_theta": 30.0,
+    "matches_results": true
+  },
+  "partA_radon": {
+    "phi_peak": 120.0,
+    "theta_est": 30.0,
+    "theta_true": 30
+  },
+  "partA_length": {
+    "L_est": 20.083164567887046,
+    "L_true": 20,
+    "peak_index": 20
+  },
+  "partA_sweep": {
+    "cases": 255,
+    "angle_ok_pct": 100.0,
+    "length_ok_pct": 99.2156862745098,
+    "both_ok_pct": 99.2156862745098,
+    "mean_abs_angle_err": 0.029411764705882353,
+    "mean_abs_length_err": 0.18816204560323155,
+    "max_abs_angle_err": 1.0,
+    "length_failures": [
+      {
+        "case": "L010_theta060",
+        "true_L": 10,
+        "true_theta": 60,
+        "est_L": 20.204012878491955,
+        "est_theta": 60.0
+      },
+      {
+        "case": "L010_theta110",
+        "true_L": 10,
+        "true_theta": 110,
+        "est_L": 19.698420737189892,
+        "est_theta": 109.5
+      }
+    ],
+    "angle_failures": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "case": "L075_theta010",
+  "image": "house",
+  "noise": "none",
+  "true_L": 75,
+  "true_theta": 10,
+  "est_L": 74.97990381628361,
+  "est_theta": 10.0,
+  "error_L": -0.020096183716390215,
+  "error_theta": 0.0,
+  "angle_within_1deg": true,
+  "length_within_1px": true
+}

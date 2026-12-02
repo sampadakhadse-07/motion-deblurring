@@ -1,0 +1,9 @@
+quantity,Shah & Dalal (reported),This implementation
+max |angle error| (deg),1.0000,1.0000
+max |length error| (px),1.0000,10.2040
+mean |angle error| (deg),,0.0294
+mean |length error| (px),,0.1882
+angle exact-match (%),,96.8627
+length exact-match (%),,97.6471
+cases with |angle err| ≤ 1° (%),,100.0000
+cases with |length err| ≤ 1 px (%),,99.2157
