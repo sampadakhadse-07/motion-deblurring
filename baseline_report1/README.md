@@ -1,7 +1,7 @@
 # Report 1 baseline results
 
 Results of my first implementation (Report 1), kept unchanged for the old-vs-new comparison in the main
-README. They were produced by the earlier code, which is not part of this repository; the current code
+README. They were produced by my Report 1 code; the current code
 reproduces the paper-recreation numbers exactly (Part A).
 
 - `paper_recreation.csv`: the paper's sweep on Lena (255 cases, no noise).

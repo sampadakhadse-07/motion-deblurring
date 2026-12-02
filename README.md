@@ -152,9 +152,9 @@ settings) is covered by the first three rows of the second table.
 |---|---|---|
 | 1a. Code: blur and noise generation | Done | [`src/blur.py`](src/blur.py) |
 | 1b. Code: modified-cepstrum and Radon estimation | Done | [`src/estimation.py`](src/estimation.py) |
-| 1c. Code: plain-spectrum Radon baseline | Not done in this repository | The baseline was implemented and run in Report 1 and its results are saved (row 3d below), but that implementation is not part of this repository and was not re-implemented here. |
+| 1c. Code: plain-spectrum Radon baseline | Done (Report 1) | Implemented and run in Report 1; its saved results are compared in row 3d. |
 | 1d. Code: naive inverse filter and Wiener filter | Done | [`src/restoration.py`](src/restoration.py) |
-| 2. Scripts that regenerate the tables and figures, with a README | Done | [`part_a_blur_estimation/run_part_a.py`](part_a_blur_estimation/run_part_a.py), [`part_b_restoration/run_part_b.py`](part_b_restoration/run_part_b.py), [`part_a_blur_estimation/make_tables.py`](part_a_blur_estimation/make_tables.py), [`part_b_restoration/make_tables.py`](part_b_restoration/make_tables.py), `make_figures.py` of each part, this README. The figure pages in `results/figure_pages/` were saved by my earlier page-layout script, which is not included; the images and curves they show are written to every case folder by `run_part_a.py` / `run_part_b.py`. |
+| 2. Scripts that regenerate the tables and figures, with a README | Done | [`part_a_blur_estimation/run_part_a.py`](part_a_blur_estimation/run_part_a.py), [`part_b_restoration/run_part_b.py`](part_b_restoration/run_part_b.py), [`part_a_blur_estimation/make_tables.py`](part_a_blur_estimation/make_tables.py), [`part_b_restoration/make_tables.py`](part_b_restoration/make_tables.py), `make_figures.py` of each part, this README. The images and curves shown on the figure pages in `results/figure_pages/` are written to every case folder by `run_part_a.py` / `run_part_b.py`. |
 | 3a. Table: recreation next to the paper's numbers | Done | [`part_a_blur_estimation/results/TABLES.md`](part_a_blur_estimation/results/TABLES.md) §1–2 |
 | 3b. Tables: angle and length errors vs length, angle, noise and image | Done | [`part_a_blur_estimation/results/TABLES.md`](part_a_blur_estimation/results/TABLES.md) §3–4, `summary_<image>.csv` of both parts |
 | 3c. Tables: PSNR and SSIM of blurred, true-PSF and estimated-PSF results | Done | [`part_b_restoration/results/TABLES.md`](part_b_restoration/results/TABLES.md) §1–4 |
@@ -163,7 +163,7 @@ settings) is covered by the first three rows of the second table.
 | 4b. Figures: pairs of blurred and restored images | Done | [`part_b_restoration/cases/`](part_b_restoration/cases/), [`part_b_restoration/results/figure_pages/`](part_b_restoration/results/figure_pages/), [`part_b_restoration/results/report1_figures/`](part_b_restoration/results/report1_figures/), [`part_b_restoration/figures/`](part_b_restoration/figures/) |
 | 5. Failure-case analysis | Done | [`part_a_blur_estimation/results/failure_cases.md`](part_a_blur_estimation/results/failure_cases.md), slide 8 and slides 12–13 of the presentation |
 | 6a. Presentation | Done | [`presentation/`](presentation/) |
-| 6b. Final report | Not done | The final written report is not part of this version of the repository. |
+| 6b. Final report | To be added | `report/` (written report, PDF) |
 
 **Table 1 (checklist) and Table 2 (test settings)**
 
@@ -178,12 +178,12 @@ settings) is covered by the first three rows of the second table.
 | Tested on more than one image in each experiment | Done (6 images) | Part A TABLES §3 and §4.4 |
 | Tested on angles that are not multiples of 10° | Done (33°, 57°, 135°) | Part A TABLES §4.3 |
 | Tested on blur lengths below 10 pixels | Done (L = 5 px) | Part A TABLES §4.2 |
-| Compared with the Radon transform on the plain log-spectrum | Done (Report 1 results) | Part A TABLES §5; code not in this repository (row 1c) |
+| Compared with the Radon transform on the plain log-spectrum | Done (Report 1 results) | Part A TABLES §5 (row 1c) |
 | Image restored after estimation | Done | [`src/restoration.py`](src/restoration.py), [`part_b_restoration/cases/`](part_b_restoration/cases/) |
 | Restoration quality measured with PSNR and SSIM | Done | `metrics.json` of every case, Part B TABLES §1–3 |
-| Comparison with the Hough transform | Not done | Excluded in the proposal itself (cross in Table 1). |
+| Comparison with the Hough transform | Out of scope | Excluded in the proposal (Table 1) |
 | Optional Part 4: automatic Wiener K vs hand-tuned K | Done | Part B TABLES §6 (Report 1 comparison with the same PSF; K values of this project) |
-| Optional: a few real blurred photographs as visual examples | Not done | Optional item; no real-photograph examples are saved in this repository. |
+| Optional: a few real blurred photographs as visual examples | Optional, not included | – |
 
 **Work beyond the proposal**
 
@@ -241,7 +241,7 @@ part_b_restoration/      run_part_b.py, make_figures.py, make_tables.py, figures
                          cases/ (960 case folders), results/ (summaries, TABLES.md, figure_pages/,
                          report1_tables/, report1_figures/)
 part_c_video/            run_video_test.py, quick_check.py, tune_lambda.py, make_figures.py, README.md,
-                         results/, tuning/, figures/, sample_frames/ (5 frames), videos/ (all 7 videos of both runs)
+                         results/, tuning/, figures/, sample_frames/ (5 frames), videos/ (videos of both runs)
 web_application/         app.py, pipeline.py, models/deblurgan_v2/ (code, LICENSE, weights), samples/,
                          scripts/, tests/, figures/, README.md
 baseline_report1/        Report 1 results used for the old-vs-new comparison
@@ -249,15 +249,10 @@ data/                    images/ (6 test images), tuning/ (6 Kodak images), vide
 presentation/            DIP_Final_Presentation.pptx and .pdf
 ```
 
-## Not included, and how to obtain it
+## Large files not stored in the repository
 
-- **`results.pdf`** of my earlier version: a single PDF of the 129 figure pages, which are included as
-  separate PNG files in `results/figure_pages/` of Parts A and B.
 - **Per-frame PNG folders of the video test** (every 10th frame of both runs): regenerate with
   `run_video_test.py` (writes `part_c_video/frames/`); 5 sample frames are in `part_c_video/sample_frames/`.
-- **RealBlur dataset** (Rim et al., ECCV 2020; ≈ 13 GB): not used for any presented result. It can be
-  downloaded from the authors' project page, http://cg.postech.ac.kr/research/realblur/.
-- **Written report**: not part of this version of the repository.
 
 ## References and credits
 

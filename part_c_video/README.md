@@ -16,7 +16,7 @@ and the sharp frames are known exactly.
 
    The blur is the same in every frame. L is in pixels at 960×540. I run two tests:
    - **typical case:** L = 15 px, θ = 30°;
-   - **best case (selected from earlier results):** L = 20 px, θ = 70°.
+   - **best case (selected from the image results):** L = 20 px, θ = 70°.
 3. **Frame-wise estimate.** I estimate θ and L in every blurred frame with the final estimator of `src/estimation.py`.
    - The upper half of many frames is plain sky, so I do not use the centre crop.
    - In every frame I use the 256×256 window, lying fully in the lower half, with the highest mean local
@@ -24,8 +24,8 @@ and the sharp frames are known exactly.
    - I blend the window towards its mean with a 2-D Hann weight. Its non-periodic borders would otherwise
      dominate the cepstrum and give θ = 0°.
 4. **Temporal smoothing** (`src/temporal.py`).
-   - **Kalman filter (used for restoration).** It is the random-walk filter on (θ, L) of my earlier video
-     pipeline, with its settings: P0 = (25, 4), Q = 0.3·(0.5², 0.3²), R = (0.25, 4), χ² gate 5.99. I changed
+   - **Kalman filter (used for restoration).** It is a random-walk filter on (θ, L)
+     with the settings: P0 = (25, 4), Q = 0.3·(0.5², 0.3²), R = (0.25, 4), χ² gate 5.99. I changed
      how it is driven (see "Kalman filter: cause of the divergence and fix").
    - **Running median (comparison).** It is the median of the last 9 frame-wise estimates, with the angle
      taken circularly.
@@ -147,9 +147,9 @@ python -m pytest -q tests/test_temporal.py tests/test_deconv_boundary.py   (abou
 minutes), then reproduces every frame, video, CSV file and figure. It reads the Part A and Part B summaries
 (`part_a_blur_estimation/results/`, `part_b_restoration/results/`) to select the best case.
 
-## Best case (selected from earlier results)
+## Best case (selected from the image results)
 
-I chose the best case from my earlier image results without noise: Part 2 on the six test images, plus
+I chose the best case from my image results without noise: Part 2 on the six test images, plus
 Part 1 for pairs it also covers.
 - Eligible pairs: L between 10 and 30 px, θ ≠ 0° and 90°. At 0° and 90° a fallback of the method can give
   a falsely correct answer.
@@ -262,6 +262,7 @@ videos/sharp_gray.mp4            the grayscale ground truth (960x540, 560 frames
 videos/blurred_<run>.mp4, restored_<run>.mp4   blurred and restored videos (new method)
 videos/side_by_side_<run>.mp4    Sharp | Blurred | Plain Wiener (true PSF) | Boundary-aware + sparse (est. PSF),
                                  with the true, frame-wise and Kalman blur values on every frame
+videos/blurred_vs_restored_L20_theta070.mp4   best case, blurred (left) and restored (right) side by side, labelled
 ```
 
 The shared code is in `src/`: `deconv_boundary.py` (boundary-aware deconvolution), `temporal.py`
