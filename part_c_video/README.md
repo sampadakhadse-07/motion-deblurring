@@ -139,7 +139,7 @@ From the repository root, in the environment of `requirements.txt`:
 ```
 python part_c_video/quick_check.py            (about 1 min: frame 0 recomputed and compared with results/)
 python part_c_video/run_video_test.py         (full run, about 3.5 h; --jobs 1 for a single process)
-python part_c_video/make_figures.py           (the Part C pictures of the presentation, about 1 min)
+python part_c_video/make_figures.py           (the Part C summary pictures, about 1 min)
 python -m pytest -q tests/test_temporal.py tests/test_deconv_boundary.py   (about 5 s)
 ```
 
@@ -249,15 +249,15 @@ All failure ranges are listed in `results/failure_ranges.csv`.
 run_video_test.py                one command that runs everything (frames, videos, CSV files, figures)
 quick_check.py                   quick check on frame 0 of the best case
 tune_lambda.py                   selection of lambda on the tuning images (data/tuning/)
-make_figures.py                  the Part C pictures of the presentation (figures/s15_* ... s19_*)
+make_figures.py                  the Part C summary pictures (figures/s15_* ... s19_*)
 results/per_frame_<run>.csv      per frame: true, frame-wise, Kalman and median estimates and errors, guard
                                  decisions, PSNR (full and sky), SSIM and ripple of every method, times
 results/summary.csv, failure_ranges.csv, best_case_candidates.csv
 tuning/                          lambda_tuning.csv (54 cases x 10 settings), lambda_selection.csv
 figures/fig1 ... fig6            figures of the full run (estimates, PSNR per frame, sample frame, tables,
-                                 spectral diagnosis); figures/s15_* ... s19_* are shown in the presentation
+                                 spectral diagnosis); figures/s15_* ... s19_* are the summary pictures
 sample_frames/                   3 frames: sharp, blurred and restored frame 0 (best case), the only video
-                                 frame shown in the presentation, the report and the README (within the
+                                 frame shown in the README (within the
                                  first 4 s); used by quick_check.py and make_figures.py
 videos/sharp_gray.mp4            the grayscale ground truth (960x540, 560 frames)
 videos/blurred_<run>.mp4, restored_<run>.mp4   blurred and restored videos (new method)

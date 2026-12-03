@@ -2,7 +2,7 @@
 
 **Sampada Sandeep Khadse** · Roll No. 2026702014 · CS7.404 Digital Image Processing · IIIT Hyderabad
 
-**Report:** [`report/main.pdf`](report/main.pdf) · **Videos:** [method explanation (Lena)](https://youtu.be/yhOR7IIsxvU) · [video restoration explanation](https://youtu.be/jYRzhvq0ic8)
+**Videos:** [method explanation (Lena)](https://youtu.be/yhOR7IIsxvU) · [video restoration explanation](https://youtu.be/jYRzhvq0ic8)
 
 ## Summary
 
@@ -127,16 +127,16 @@ All commands are run from the repository root. Runtimes are for a laptop with 12
 | Tests | `python -m pytest -q tests web_application/tests` | method, reference cases, video operators, Kalman filter, web app | ≈ 1 min |
 | A | `python part_a_blur_estimation/run_part_a.py` | all 1,530 estimation cases (6 images), `results/summary_<image>.csv` | ≈ 6 min |
 | A | `python part_a_blur_estimation/run_part_a.py --quick` | quick mode: recomputes 3 Lena cases and compares them with the stored CSV | ≈ 10 s |
-| A | `python part_a_blur_estimation/make_figures.py` | the Part A pictures of the presentation | seconds |
+| A | `python part_a_blur_estimation/make_figures.py` | the Part A summary pictures (`figures/`) | seconds |
 | A | `python part_a_blur_estimation/make_tables.py` | `results/TABLES.md` from the stored CSV files | seconds |
 | B | `python part_b_restoration/run_part_b.py` | all 960 restoration cases, `results/summary_<image>.csv` | ≈ 15 min |
 | B | `python part_b_restoration/run_part_b.py --quick` | quick mode: recomputes 3 Boat cases and compares them with the stored CSV | ≈ 10 s |
-| B | `python part_b_restoration/make_figures.py` | the Part B pictures of the presentation | seconds |
+| B | `python part_b_restoration/make_figures.py` | the Part B summary pictures (`figures/`) | seconds |
 | B | `python part_b_restoration/make_tables.py` | `results/TABLES.md` from the stored CSV files | seconds |
 | C | `python part_c_video/run_video_test.py` | the full video test (560 frames, two blurs): CSVs, figures, videos | ≈ 3.5 h |
 | C | `python part_c_video/quick_check.py` | quick mode: frame 0 recomputed and compared with the stored results | ≈ 25 s |
 | C | `python part_c_video/tune_lambda.py` | selection of λ on the Kodak tuning images | ≈ 30 min |
-| C | `python part_c_video/make_figures.py` | the Part C pictures of the presentation | ≈ 1 min |
+| C | `python part_c_video/make_figures.py` | the Part C summary pictures (`figures/`) | ≈ 1 min |
 | Web | `cd web_application` then `streamlit run app.py` | the web application at http://localhost:8501 | starts in seconds |
 
 `run_part_a.py` and `run_part_b.py` write every per-case folder (intermediate images, curves, restored
@@ -145,7 +145,7 @@ images, `metrics.json`) to `cases/<image>/<case>/`. All 2,490 saved case folders
 
 ## Proposal deliverables
 
-Status of every deliverable of section 7 and every item of Table 1 of my project proposal. Table 2 (test
+Status of the code, table, figure and analysis deliverables of section 7 and of every item of Table 1 of my project proposal. Table 2 (test
 settings) is covered by the first three rows of the second table.
 
 **Section 7 (deliverables)**
@@ -163,9 +163,7 @@ settings) is covered by the first three rows of the second table.
 | 3d. Table: modified cepstrum vs plain log-spectrum baseline | Done (Report 1 results) | [`part_a_blur_estimation/results/TABLES.md`](part_a_blur_estimation/results/TABLES.md) §5, [`part_a_blur_estimation/results/report1_tables/`](part_a_blur_estimation/results/report1_tables/) |
 | 4a. Figures: blurred image, log spectrum, modified cepstrum, Radon curve, column-averaged curve with peaks | Done | every folder of [`part_a_blur_estimation/cases/`](part_a_blur_estimation/cases/) and [`part_b_restoration/cases/`](part_b_restoration/cases/); [`part_a_blur_estimation/results/figure_pages/`](part_a_blur_estimation/results/figure_pages/); [`part_a_blur_estimation/results/report1_figures/`](part_a_blur_estimation/results/report1_figures/) |
 | 4b. Figures: pairs of blurred and restored images | Done | [`part_b_restoration/cases/`](part_b_restoration/cases/), [`part_b_restoration/results/figure_pages/`](part_b_restoration/results/figure_pages/), [`part_b_restoration/results/report1_figures/`](part_b_restoration/results/report1_figures/), [`part_b_restoration/figures/`](part_b_restoration/figures/) |
-| 5. Failure-case analysis | Done | [`part_a_blur_estimation/results/failure_cases.md`](part_a_blur_estimation/results/failure_cases.md), slide 8 and slides 12–13 of the presentation |
-| 6a. Presentation | Done | [`presentation/`](presentation/) |
-| 6b. Final report | Done | [`report/main.pdf`](report/main.pdf) (LaTeX source in [`report/`](report/)) |
+| 5. Failure-case analysis | Done | [`part_a_blur_estimation/results/failure_cases.md`](part_a_blur_estimation/results/failure_cases.md) |
 
 **Table 1 (checklist) and Table 2 (test settings)**
 
@@ -233,13 +231,13 @@ src/                     shared method code
   boundary.py              periodic-plus-smooth decomposition (Moisan)
   deconv_boundary.py       boundary-aware deconvolution, quadratic and sparse gradient prior
   temporal.py              Kalman filter and running median of the frame-wise estimates
-  presentation_figures.py  the pictures shown in the presentation
+  presentation_figures.py  the summary pictures in the figures/ folders of Parts A, B and C
   result_tables.py         the Markdown tables of Parts A and B (reads the stored CSV files)
 tests/                   tests of the method, the reference cases, the video operators and the Kalman filter
-part_a_blur_estimation/  run_part_a.py, make_figures.py, make_tables.py, figures/ (slides),
+part_a_blur_estimation/  run_part_a.py, make_figures.py, make_tables.py, figures/,
                          cases/ (1,530 case folders), results/ (summaries, TABLES.md, figure_pages/,
                          report1_tables/, report1_figures/, failure_cases.md)
-part_b_restoration/      run_part_b.py, make_figures.py, make_tables.py, figures/ (slides),
+part_b_restoration/      run_part_b.py, make_figures.py, make_tables.py, figures/,
                          cases/ (960 case folders), results/ (summaries, TABLES.md, figure_pages/,
                          report1_tables/, report1_figures/)
 part_c_video/            run_video_test.py, quick_check.py, tune_lambda.py, make_figures.py, README.md,
@@ -248,9 +246,6 @@ web_application/         app.py, pipeline.py, models/deblurgan_v2/ (code, LICENS
                          scripts/, tests/, figures/, README.md
 baseline_report1/        Report 1 results used for the old-vs-new comparison
 data/                    images/ (6 test images), tuning/ (6 Kodak images), video/ (source video), README.md
-presentation/            DIP_Final_Presentation.pptx and .pdf
-report/                  main.pdf (final report), main.tex, refs.bib, figures/, make_figures.py,
-                         report_overleaf.zip (everything needed to compile on Overleaf)
 ```
 
 ## Large files not stored in the repository

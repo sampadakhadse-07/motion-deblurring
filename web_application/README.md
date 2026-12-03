@@ -125,7 +125,7 @@ samples/                demo images (sharp and blurred) and samples.json
 scripts/                download_weights.py, make_samples.py
 tests/                  test_app.py, test_shared_core.py
 docs/screenshot.png     screenshot for this README
-figures/                screenshots and values shown in the presentation (scripts/capture_screenshots.py)
+figures/                screenshots and values of the web application (scripts/capture_screenshots.py)
 .streamlit/config.toml  page settings (no usage statistics)
 requirements.txt        exact package versions
 ```
